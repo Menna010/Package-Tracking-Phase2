@@ -1,0 +1,18 @@
+
+{
+  "/api/auth/**": {
+    "target": "http://localhost:3001",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/orders/**": {
+    "target": "http://localhost:3002",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/assignments/**": {
+    "target": "http://localhost:3003",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

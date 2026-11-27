@@ -1,0 +1,115 @@
+
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1>Manage Couriers</h1>
+      <p>Review courier registrations and approve or reject applications.</p>
+    </div>
+
+    <button
+      class="refresh-button"
+      (click)="loadCouriers()"
+      [disabled]="loading || !!processingCourierId">
+      Refresh
+    </button>
+  </div>
+
+  <nav class="admin-nav" aria-label="Admin navigation">
+    <a
+      routerLink="/admin/orders"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Manage Orders
+    </a>
+
+    <a
+      routerLink="/admin/assignments"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Courier Assignments
+    </a>
+
+    <a
+      routerLink="/admin/couriers"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      Manage Couriers
+    </a>
+  </nav>
+
+  @if (successMessage) {
+    <div class="message success">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+    <div class="message error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+    <p class="info-message">Loading pending couriers...</p>
+  } @else if (couriers.length === 0 && !errorMessage) {
+    <div class="empty-state">
+      <h3>No pending courier applications</h3>
+      <p>All courier registrations have been reviewed.</p>
+    </div>
+  } @else if (couriers.length > 0) {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Courier Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Approval Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (courier of couriers; track courier.user_id) {
+            <tr>
+              <td>
+                <strong>{{ courier.name }}</strong>
+              </td>
+
+              <td>{{ courier.email }}</td>
+
+              <td>{{ courier.phone }}</td>
+
+              <td>
+                <span class="pending-badge">
+                  {{ courier.approval_status }}
+                </span>
+              </td>
+
+              <td class="actions">
+                <button
+                  class="approve-button"
+                  (click)="approveCourier(courier)"
+                  [disabled]="!!processingCourierId">
+
+                  {{
+                    processingCourierId === courier.user_id
+                      ? 'Processing...'
+                      : 'Approve'
+                  }}
+                </button>
+
+                <button
+                  class="reject-button"
+                  (click)="rejectCourier(courier)"
+                  [disabled]="!!processingCourierId">
+                  Reject
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="courier-count">
+      Pending applications: {{ couriers.length }}
+    </p>
+  }
+</div>

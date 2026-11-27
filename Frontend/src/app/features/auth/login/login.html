@@ -1,0 +1,20 @@
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="login-title">
+    <div class="brand"><span aria-hidden="true">▣</span> Package Tracking</div>
+    <h1 id="login-title">Welcome back</h1>
+    <p class="intro">Sign in to track and manage your packages.</p>
+    @if (successMessage()) { <p class="alert success" role="status">{{ successMessage() }}</p> }
+    @if (errorMessage()) { <p class="alert error" role="alert">{{ errorMessage() }}</p> }
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" formControlName="email" [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched" />
+      @if (form.controls.email.touched && form.controls.email.hasError('required')) { <p class="field-error">Email is required.</p> }
+      @if (form.controls.email.touched && form.controls.email.hasError('email')) { <p class="field-error">Enter a valid email address.</p> }
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" formControlName="password" [attr.aria-invalid]="form.controls.password.invalid && form.controls.password.touched" />
+      @if (form.controls.password.touched && form.controls.password.hasError('required')) { <p class="field-error">Password is required.</p> }
+      <button type="submit" [disabled]="submitting()">{{ submitting() ? 'Signing in…' : 'Sign in' }}</button>
+    </form>
+    <p class="switch">New to Package Tracking? <a routerLink="/register">Create an account</a></p>
+  </section>
+</main>

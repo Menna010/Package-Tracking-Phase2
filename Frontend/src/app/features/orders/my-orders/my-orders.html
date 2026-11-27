@@ -1,0 +1,83 @@
+<main class="page">
+  <header class="topbar">
+    <a class="brand" routerLink="/orders">Package Tracking</a>
+    <nav>
+      <a routerLink="/orders" class="active">My Orders</a>
+      <a routerLink="/orders/create">Create Order</a>
+    </nav>
+  </header>
+
+  <section class="content">
+    <div class="heading">
+      <div>
+        <h1>My Orders</h1>
+        <p class="intro">View and track the packages you have requested.</p>
+      </div>
+
+      <a class="create-button" routerLink="/orders/create">+ Create Order</a>
+    </div>
+
+    @if (loading()) {
+    <div class="message">Loading your orders...</div>
+    } @else if (errorMessage()) {
+    <div class="message error" role="alert">
+      {{ errorMessage() }}
+      <button class="retry-button" (click)="loadOrders()">Try again</button>
+    </div>
+    } @else if (orders().length === 0) {
+    <div class="empty-state">
+      <h2>No orders yet</h2>
+      <p>You haven't created any package orders.</p>
+      <a class="create-button" routerLink="/orders/create">Create your first order</a>
+    </div>
+    } @else {
+    <p class="count">{{ orders().length }} order(s) found</p>
+
+    <div class="orders-list">
+      @for (order of orders(); track order.order_id) {
+      <article class="order-card">
+        <div class="order-heading">
+          <div>
+            <span class="order-label">Order ID</span>
+            <strong>{{ order.order_id }}</strong>
+          </div>
+
+          <span class="status" [class]="statusClass(order.order_status)">
+            {{ order.order_status.replace('_', ' ') }}
+          </span>
+        </div>
+
+        <div class="route">
+          <div>
+            <span class="route-label">Pickup location</span>
+            <strong>{{ order.pickup_location }}</strong>
+          </div>
+
+          <span class="arrow" aria-hidden="true">→</span>
+
+          <div>
+            <span class="route-label">Drop-off location</span>
+            <strong>{{ order.dropoff_location }}</strong>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><span>Receiver:</span> {{ order.receiver_name }}</p>
+          <p><span>Package:</span> {{ order.package_type }}</p>
+          <p><span>Created:</span> {{ order.created_at | date:'medium' }}</p>
+          @if (order.delivery_date) {
+          <p><span>Delivery date:</span> {{ order.delivery_date | date:'mediumDate' }}</p>
+          }
+          <p><span>Special handling:</span> {{ order.special_handling ? 'Yes' : 'No' }}</p>
+        </div>
+        <div class="card-actions">
+          <a class="create-button" [routerLink]="['/orders', order.order_id]">
+            View Order Details
+          </a>
+        </div>
+      </article>
+      }
+    </div>
+    }
+  </section>
+</main>

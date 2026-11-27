@@ -1,0 +1,39 @@
+
+# 1. Start with an official Node.js LTS image
+FROM node:26-bookworm-slim
+
+# 2. Set the working directory inside the container
+WORKDIR /app
+
+# 3. Set the application environment to production
+ENV NODE_ENV=production
+
+# 4. Copy the root package files
+COPY package.json package-lock.json ./
+
+# 5. Copy the package files for each microservice
+COPY backend/services/auth-service/package.json backend/services/auth-service/package-lock.json ./backend/services/auth-service/
+
+COPY backend/services/order-service/package.json backend/services/order-service/package-lock.json ./backend/services/order-service/
+
+COPY backend/services/delivery-service/package.json backend/services/delivery-service/package-lock.json ./backend/services/delivery-service/
+
+# 6. Install dependencies for all three services
+RUN npm ci --omit=dev --prefix backend/services/auth-service \
+    && npm ci --omit=dev --prefix backend/services/order-service \
+    && npm ci --omit=dev --prefix backend/services/delivery-service
+
+# 7. Copy the backend source code
+COPY backend/ ./backend/
+
+# 8. Copy the launcher
+COPY start-services.js ./
+
+# 9. Document the ports used by our services
+EXPOSE 3001 3002 3003
+
+# 10. Run using a non-root user
+USER node
+
+# 11. Start all three services
+CMD ["node", "start-services.js"]

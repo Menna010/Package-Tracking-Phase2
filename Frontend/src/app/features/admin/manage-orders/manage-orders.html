@@ -1,0 +1,94 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1>Manage Orders</h1>
+      <p>View, update, and delete customer orders.</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadOrders()" [disabled]="loading">
+      Refresh
+    </button>
+  </div>
+  <nav class="admin-nav" aria-label="Admin navigation">
+    <a routerLink="/admin/orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Manage Orders
+    </a>
+
+    <a routerLink="/admin/assignments" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Courier Assignments
+    </a>
+
+    <a routerLink="/admin/couriers" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Manage Couriers
+    </a>
+  </nav>
+
+  @if (successMessage) {
+  <div class="message success">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+  <div class="message error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+  <p class="info-message">Loading orders...</p>
+  } @else if (errorMessage) {
+  <p class="message error">{{ errorMessage }}</p>
+  } @else if (orders.length === 0) {
+  <p class="info-message">No orders found.</p>
+  } @else {
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Receiver</th>
+          <th>Pickup</th>
+          <th>Drop-off</th>
+          <th>Package</th>
+          <th>Created</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (order of orders; track order.order_id) {
+        <tr>
+          <td class="id-cell">{{ order.order_id }}</td>
+          <td>
+            <strong>{{ order.receiver_name }}</strong>
+            <small>{{ order.receiver_phone }}</small>
+          </td>
+          <td>{{ order.pickup_location }}</td>
+          <td>{{ order.dropoff_location }}</td>
+          <td>{{ order.package_type }}</td>
+          <td>{{ order.created_at | date:'short' }}</td>
+
+          <td>
+            <select [(ngModel)]="order.order_status" [disabled]="updatingOrderId === order.order_id">
+              @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+              }
+            </select>
+          </td>
+
+          <td class="actions">
+            <button class="save-button" (click)="updateStatus(order)" [disabled]="updatingOrderId === order.order_id">
+              {{ updatingOrderId === order.order_id ? 'Saving...' : 'Save' }}
+            </button>
+
+            <button class="delete-button" (click)="deleteOrder(order)" [disabled]="deletingOrderId === order.order_id">
+              {{ deletingOrderId === order.order_id ? 'Deleting...' : 'Delete' }}
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="order-count">Total orders: {{ orders.length }}</p>
+  }
+</div>

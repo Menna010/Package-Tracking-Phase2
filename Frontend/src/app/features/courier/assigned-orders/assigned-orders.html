@@ -1,0 +1,148 @@
+<div class="assigned-orders-container">
+
+
+<header class="page-header">
+  <div>
+    <h1>Assigned Orders</h1>
+    <p>View and manage the orders assigned to you.</p>
+  </div>
+
+  <button
+    type="button"
+    class="back-button"
+    (click)="backToLogin()">
+    ← Back to Login
+  </button>
+</header>
+
+
+  @if (loading) {
+  <p class="message">Loading assigned orders...</p>
+  }
+
+  @else if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  <button class="retry-button" (click)="loadAssignments()">
+    Try Again
+  </button>
+  }
+
+  @else if (assignments.length === 0) {
+  <div class="empty-state">
+    <h2>No Assigned Orders</h2>
+    <p>You don't have any orders assigned to you yet.</p>
+  </div>
+  }
+
+  @else {
+  <div class="orders-list">
+
+    @for (assignment of assignments; track assignment.assignmentId) {
+
+    <div class="order-card">
+
+      <div class="card-header">
+        <div>
+          <h2>Order #{{ assignment.order.id }}</h2>
+          <p class="assignment-id">
+            Assignment: {{ assignment.assignmentId }}
+          </p>
+        </div>
+
+        <span class="assignment-status" [class.pending]="assignment.assignmentStatus === 'Pending'"
+          [class.accepted]="assignment.assignmentStatus === 'Accepted'"
+          [class.declined]="assignment.assignmentStatus === 'Declined'">
+          {{ assignment.assignmentStatus }}
+        </span>
+      </div>
+
+      <section class="order-section">
+        <h3>Order Information</h3>
+
+        <p><strong>Order Status:</strong> {{ assignment.order.status }}</p>
+        <p><strong>Package:</strong> {{ assignment.order.packageDescription }}</p>
+        <p><strong>Package Type:</strong> {{ assignment.order.packageType }}</p>
+        <p><strong>Special Handling:</strong>
+          {{ assignment.order.specialHandling ? 'Yes' : 'No' }}
+        </p>
+      </section>
+
+      <section class="order-section">
+        <h3>Pickup Information</h3>
+        <p>{{ assignment.order.pickupLocation }}</p>
+      </section>
+
+      <section class="order-section">
+        <h3>Delivery Information</h3>
+        <p><strong>Receiver:</strong> {{ assignment.order.receiverName }}</p>
+        <p><strong>Phone:</strong> {{ assignment.order.receiverPhone }}</p>
+        <p><strong>Drop-off:</strong> {{ assignment.order.dropoffLocation }}</p>
+        <p><strong>Delivery Date:</strong> {{ assignment.order.deliveryDate }}</p>
+        <p><strong>Delivery Time:</strong> {{ assignment.order.deliveryTime }}</p>
+      </section>
+
+
+      @if (assignment.assignmentStatus === 'Pending') {
+      <div class="actions">
+
+        <button class="accept-button" [disabled]="respondingAssignmentId !== null"
+          (click)="respondToAssignment(assignment.assignmentId, 'Accepted')">
+          {{ respondingAssignmentId === assignment.assignmentId
+          ? 'Processing...'
+          : 'Accept Order' }}
+        </button>
+
+        <button class="decline-button" [disabled]="respondingAssignmentId !== null"
+          (click)="respondToAssignment(assignment.assignmentId, 'Declined')">
+          Decline Order
+        </button>
+
+      </div>
+      }
+
+      @if (assignment.assignmentStatus === 'Accepted') {
+      <div class="actions">
+
+        @if (assignment.order.status === 'Pending') {
+        <button class="accept-button" [disabled]="respondingAssignmentId !== null"
+          (click)="updateOrderStatus(assignment.assignmentId, 'Picked Up')">
+          {{ respondingAssignmentId === assignment.assignmentId
+          ? 'Updating...'
+          : 'Mark as Picked Up' }}
+        </button>
+        }
+
+        @else if (assignment.order.status === 'Picked Up') {
+        <button class="accept-button" [disabled]="respondingAssignmentId !== null"
+          (click)="updateOrderStatus(assignment.assignmentId, 'In Transit')">
+          {{ respondingAssignmentId === assignment.assignmentId
+          ? 'Updating...'
+          : 'Mark as In Transit' }}
+        </button>
+        }
+
+        @else if (assignment.order.status === 'In Transit') {
+        <button class="accept-button" [disabled]="respondingAssignmentId !== null"
+          (click)="updateOrderStatus(assignment.assignmentId, 'Delivered')">
+          {{ respondingAssignmentId === assignment.assignmentId
+          ? 'Updating...'
+          : 'Mark as Delivered' }}
+        </button>
+        }
+
+        @else if (assignment.order.status === 'Delivered') {
+        <p class="completed-message">Order Delivered Successfully!</p>
+        }
+
+      </div>
+      }
+
+
+    </div>
+
+    }
+
+  </div>
+  }
+
+</div>

@@ -1,0 +1,99 @@
+<main class="page">
+  <header class="topbar">
+    <a class="brand" routerLink="/orders">Package Tracking</a>
+    <nav>
+      <a routerLink="/orders">My Orders</a>
+      <a routerLink="/orders/create" class="active">Create Order</a>
+    </nav>
+  </header>
+
+  <section class="content">
+    <a class="back-link" routerLink="/orders">← Back to My Orders</a>
+
+    <div class="card">
+      <h1>Create a New Order</h1>
+      <p class="intro">Enter the package and delivery details below.</p>
+
+      @if (successMessage()) {
+        <p class="alert success" role="status">{{ successMessage() }}</p>
+      }
+
+      @if (errorMessage()) {
+        <p class="alert error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pickup">Pickup location</label>
+            <input id="pickup" formControlName="pickup_location"
+              [attr.aria-invalid]="form.controls.pickup_location.invalid && form.controls.pickup_location.touched" />
+            @if (form.controls.pickup_location.touched && form.controls.pickup_location.hasError('required')) {
+              <small class="field-error">Pickup location is required.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="dropoff">Drop-off location</label>
+            <input id="dropoff" formControlName="dropoff_location"
+              [attr.aria-invalid]="form.controls.dropoff_location.invalid && form.controls.dropoff_location.touched" />
+            @if (form.controls.dropoff_location.touched && form.controls.dropoff_location.hasError('required')) {
+              <small class="field-error">Drop-off location is required.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="receiver">Receiver name</label>
+            <input id="receiver" formControlName="receiver_name"
+              [attr.aria-invalid]="form.controls.receiver_name.invalid && form.controls.receiver_name.touched" />
+            @if (form.controls.receiver_name.touched && form.controls.receiver_name.hasError('required')) {
+              <small class="field-error">Receiver name is required.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="phone">Receiver phone</label>
+            <input id="phone" type="tel" formControlName="receiver_phone"
+              [attr.aria-invalid]="form.controls.receiver_phone.invalid && form.controls.receiver_phone.touched" />
+            @if (form.controls.receiver_phone.touched && form.controls.receiver_phone.hasError('required')) {
+              <small class="field-error">Receiver phone is required.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="package">Package type</label>
+            <select id="package" formControlName="package_type">
+              @for (type of packageTypes; track type.value) {
+                <option [value]="type.value">{{ type.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="date">Preferred delivery date (optional)</label>
+            <input id="date" type="date" formControlName="delivery_date" />
+          </div>
+
+          <div class="field">
+            <label for="time">Preferred delivery time (optional)</label>
+            <input id="time" type="time" formControlName="delivery_time" />
+          </div>
+
+          <div class="field full">
+            <label for="description">Package description (optional)</label>
+            <textarea id="description" rows="3" formControlName="package_description"></textarea>
+          </div>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" formControlName="special_handling" />
+          This package requires special handling.
+        </label>
+
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Creating order...' : 'Create Order' }}
+        </button>
+      </form>
+    </div>
+  </section>
+</main>

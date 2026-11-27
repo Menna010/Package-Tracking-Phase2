@@ -1,0 +1,124 @@
+<div class="order-details-container">
+
+    <a class="back-link" routerLink="/orders">
+        ← Back to My Orders
+    </a>
+
+    <h1>Order Details</h1>
+
+    <!-- Loading state -->
+    @if (loading) {
+    <p>Loading order details...</p>
+    }
+
+    <!-- Loading error -->
+    @else if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <!-- Order details -->
+    @else if (order; as order) {
+
+    <div class="order-card">
+
+        <section class="section">
+            <h2>Order Information</h2>
+
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+
+            <p><strong>Status:</strong> {{ order.status }}</p>
+
+            <p><strong>Created At:</strong> {{ order.createdAt }}</p>
+        </section>
+
+        <section class="section">
+            <h2>Pickup Information</h2>
+
+            <p><strong>Pickup Address:</strong>
+                {{ order.pickupLocation }}
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Drop-off Information</h2>
+
+            <p><strong>Receiver Name:</strong>
+                {{ order.receiverName }}
+            </p>
+
+            <p><strong>Receiver Phone:</strong>
+                {{ order.receiverPhone }}
+            </p>
+
+            <p><strong>Drop-off Address:</strong>
+                {{ order.dropoffLocation }}
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Package Information</h2>
+
+            <p><strong>Description:</strong>
+                {{ order.packageDescription || 'Not provided' }}
+            </p>
+
+            <p><strong>Package Type:</strong>
+                {{ order.packageType }}
+            </p>
+
+            <p><strong>Special Handling:</strong>
+                {{ order.specialHandling ? 'Yes' : 'No' }}
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Delivery Information</h2>
+
+            <p><strong>Delivery Date:</strong>
+                {{ order.deliveryDate || 'Not specified' }}
+            </p>
+
+            <p><strong>Delivery Time:</strong>
+                {{ order.deliveryTime || 'Not specified' }}
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Courier Information</h2>
+
+            <p><strong>Courier Name:</strong>
+                {{ order.courierName ?? 'Not assigned yet' }}
+            </p>
+
+            <p><strong>Courier Phone:</strong>
+                {{ order.courierPhone ?? 'Not assigned yet' }}
+            </p>
+        </section>
+
+        <!-- Cancellation success -->
+        @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+        }
+
+        <!-- Cancellation error -->
+        @if (cancellationErrorMessage) {
+        <p class="error-message">
+            {{ cancellationErrorMessage }}
+        </p>
+        }
+
+        <!-- Cancel button only for pending orders -->
+        @if (order.status === 'PENDING') {
+
+        <button class="cancel-button" (click)="cancelOrder()" [disabled]="cancelling">
+
+            {{ cancelling ? 'Cancelling...' : 'Cancel Order' }}
+
+        </button>
+
+        }
+
+    </div>
+    }
+
+</div>

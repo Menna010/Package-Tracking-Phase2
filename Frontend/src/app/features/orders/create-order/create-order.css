@@ -1,0 +1,86 @@
+:host { display: block; min-height: 100dvh; }
+
+.page {
+  min-height: 100dvh;
+  background: linear-gradient(145deg, #eaf3ff, #f8fbff 48%, #edf9f3);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem max(1.5rem, calc((100% - 68rem) / 2));
+  background: white;
+  border-bottom: 1px solid #dce5f0;
+}
+
+.brand { color: #155eef; font-weight: 750; text-decoration: none; }
+nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+nav a, .back-link { color: #475467; text-decoration: none; font-weight: 600; }
+nav a.active, nav a:hover, .back-link:hover { color: #155eef; }
+
+.content { width: min(100% - 2rem, 48rem); margin: 2rem auto; }
+.back-link { display: inline-block; margin-bottom: 1rem; }
+
+.card {
+  padding: 2rem;
+  background: white;
+  border: 1px solid #dce5f0;
+  border-radius: 1rem;
+  box-shadow: 0 16px 44px #1d4d7915;
+}
+
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: -.035em; }
+.intro { color: #667085; margin: .5rem 0 1.5rem; }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.field { display: grid; gap: .4rem; }
+.field.full { grid-column: 1 / -1; }
+
+label { color: #344054; font-size: .9rem; font-weight: 650; }
+input:not([type='checkbox']), select, textarea {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: .65rem .75rem;
+  color: #101828;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+  font: inherit;
+  background: white;
+}
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #155eef30;
+  border-color: #155eef;
+}
+input[aria-invalid='true'] { border-color: #d92d20; }
+
+.checkbox-field { display: flex; align-items: center; gap: .6rem; margin-top: 1.2rem; }
+.checkbox-field input { width: 1rem; height: 1rem; }
+
+button {
+  width: 100%;
+  min-height: 2.8rem;
+  margin-top: 1.2rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #155eef;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #004eeb; }
+button:disabled { opacity: .7; cursor: wait; }
+
+.field-error { color: #b42318; }
+.alert { padding: .7rem .8rem; border-radius: .45rem; font-size: .9rem; }
+.error { background: #fef3f2; color: #b42318; }
+.success { background: #ecfdf3; color: #067647; }
+
+@media (max-width: 600px) {
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .card { padding: 1.25rem; }
+}

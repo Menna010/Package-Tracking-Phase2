@@ -1,0 +1,170 @@
+
+.admin-page {
+  padding: 30px;
+  color: var(--text-color, #222);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #777;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refresh-button {
+  background: #e8e8e8;
+  color: #222;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.admin-nav a {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 6px;
+  color: #333;
+  background: #f3f4f6;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.admin-nav a:hover {
+  background: #e8e8e8;
+}
+
+.admin-nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+th,
+td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+th {
+  background: #f6f7f9;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td {
+  vertical-align: middle;
+}
+
+.pending-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 12px;
+  background: #fff4d6;
+  color: #946200;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.approve-button {
+  background: #16a34a;
+  color: white;
+  margin-right: 6px;
+}
+
+.reject-button {
+  background: #dc2626;
+  color: white;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.success {
+  background: #e8f7ed;
+  color: #176b35;
+}
+
+.error {
+  background: #fdecec;
+  color: #a52222;
+}
+
+.info-message {
+  padding: 20px 0;
+  color: #777;
+}
+
+.empty-state {
+  padding: 35px 20px;
+  text-align: center;
+  background: #f8f9fb;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #777;
+}
+
+.courier-count {
+  margin-top: 15px;
+  color: #777;
+}

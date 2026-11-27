@@ -1,0 +1,125 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1>Courier Assignments</h1>
+      <p>Assign orders to couriers and manage existing assignments.</p>
+    </div>
+
+    <button class="refresh-button" (click)="loadData()" [disabled]="loading">
+      Refresh
+    </button>
+  </div>
+
+  <nav class="admin-nav" aria-label="Admin navigation">
+    <a routerLink="/admin/orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Manage Orders
+    </a>
+
+    <a routerLink="/admin/assignments" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Courier Assignments
+    </a>
+
+    <a routerLink="/admin/couriers" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Manage Couriers
+    </a>
+  </nav>
+
+  @if (successMessage) {
+  <div class="message success">{{ successMessage }}</div>
+  }
+
+  @if (errorMessage) {
+  <div class="message error">{{ errorMessage }}</div>
+  }
+
+  @if (loading) {
+  <p class="info-message">Loading orders and assignments...</p>
+  } @else if (orders.length === 0) {
+  <p class="info-message">No orders found.</p>
+  } @else {
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Pickup</th>
+          <th>Drop-off</th>
+          <th>Order Status</th>
+          <th>Current Courier</th>
+          <th>Assignment Status</th>
+          <th>Choose Courier</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (order of orders; track order.order_id) {
+        <tr>
+          <td class="id-cell">{{ order.order_id }}</td>
+
+          <td>{{ order.pickup_location }}</td>
+
+          <td>{{ order.dropoff_location }}</td>
+
+          <td>
+            <span class="status">{{ order.order_status }}</span>
+          </td>
+
+          <td>
+            @if (order.courier_name) {
+            <strong>{{ order.courier_name }}</strong>
+            <small>{{ order.courier_email }}</small>
+            } @else {
+            <span class="unassigned">Not assigned</span>
+            }
+          </td>
+
+          <td>
+            {{ order.assignment_status || '—' }}
+          </td>
+
+          <td>
+            <select [(ngModel)]="selectedCouriers[order.order_id]"
+              [disabled]="isOrderClosed(order) || savingOrderId === order.order_id">
+
+              <option value="">Select courier</option>
+
+              @for (courier of couriers; track courier.user_id) {
+              <option [value]="courier.user_id">
+                {{ courier.name }} ({{ courier.email }})
+              </option>
+              }
+            </select>
+          </td>
+
+          <td>
+            <button class="assign-button" (click)="assignOrder(order)" [disabled]="
+                    isOrderClosed(order) ||
+                    !selectedCouriers[order.order_id] ||
+                    savingOrderId === order.order_id
+                  ">
+              @if (savingOrderId === order.order_id) {
+              Saving...
+              } @else if (order.courier_id) {
+              Reassign
+              } @else {
+              Assign
+              }
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="order-count">Total orders: {{ orders.length }}</p>
+  }
+
+  @if (!loading && couriers.length === 0) {
+  <p class="warning-message">
+    No approved couriers are currently available.
+    Orders cannot be assigned until a courier is approved.
+  </p>
+  }
+</div>

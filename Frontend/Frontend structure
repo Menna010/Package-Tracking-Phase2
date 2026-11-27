@@ -1,0 +1,42 @@
+package-tracking-frontend/
+│
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── guards/
+│   │   │   ├── interceptors/
+│   │   │   └── services/
+│   │   │
+│   │   ├── shared/
+│   │   │   ├── components/
+│   │   │   └── models/
+│   │   │
+│   │   ├── features/
+│   │   │   ├── auth/
+│   │   │   │   ├── login/
+│   │   │   │   └── register/
+│   │   │   │
+│   │   │   ├── orders/
+│   │   │   │   ├── create-order/
+│   │   │   │   ├── my-orders/
+│   │   │   │   └── order-details/
+│   │   │   │
+│   │   │   ├── courier/
+│   │   │   │   ├── assigned-orders/
+│   │   │   │   └── update-status/
+│   │   │   │
+│   │   │   └── admin/
+│   │   │       ├── manage-orders/
+│   │   │       └── courier-assignments/
+│   │   │
+│   │   ├── app.routes.ts
+│   │   └── app.config.ts
+│   │
+│   ├── environments/
+│   └── styles.css
+│
+├── public/
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md

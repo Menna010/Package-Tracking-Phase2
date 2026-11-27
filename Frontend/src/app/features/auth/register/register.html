@@ -1,0 +1,86 @@
+
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="register-title">
+    <div class="brand"><span aria-hidden="true">▣</span> Package Tracking</div>
+
+    <h1 id="register-title">Create your account</h1>
+    <p class="intro">Get started with package tracking in a few seconds.</p>
+
+    @if (errorMessage()) {
+      <p class="alert error" role="alert">{{ errorMessage() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label for="name">Full name</label>
+      <input
+        id="name"
+        type="text"
+        autocomplete="name"
+        formControlName="name"
+      />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <p class="field-error">Enter your full name.</p>
+      }
+
+      <label for="email">Email address</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+      />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <p class="field-error">Enter a valid email address.</p>
+      }
+
+      <label for="phone">Phone number</label>
+      <input
+        id="phone"
+        type="tel"
+        autocomplete="tel"
+        formControlName="phone"
+      />
+      @if (form.controls.phone.touched && form.controls.phone.invalid) {
+        <p class="field-error">Enter a valid phone number.</p>
+      }
+
+      <label for="role">Account type</label>
+      <select id="role" formControlName="role">
+        <option value="CUSTOMER">Customer</option>
+        <option value="COURIER">Courier</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+      />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <p class="field-error">
+          Use a password between 8 and 128 characters.
+        </p>
+      }
+
+      <label for="confirmPassword">Confirm password</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmPassword"
+      />
+      @if (form.controls.confirmPassword.touched && form.hasError('fieldsDoNotMatch')) {
+        <p class="field-error">Passwords do not match.</p>
+      }
+
+      <button type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </section>
+</main>

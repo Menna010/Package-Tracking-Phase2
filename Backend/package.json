@@ -1,0 +1,19 @@
+{
+  "name": "package-tracking-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Package Tracking System - Backend Microservices",
+  "scripts": {
+    "dev:auth": "npm --prefix backend/services/auth-service run dev",
+    "dev:order": "npm --prefix backend/services/order-service run dev",
+    "dev:delivery": "npm --prefix backend/services/delivery-service run dev",
+    "start:auth": "npm --prefix backend/services/auth-service start",
+    "start:order": "npm --prefix backend/services/order-service start",
+    "start:delivery": "npm --prefix backend/services/delivery-service start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Menna010/package-tracking-backend.git"
+  },
+  "license": "ISC"
+}

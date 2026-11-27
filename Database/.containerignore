@@ -1,0 +1,10 @@
+
+.git
+.env
+.env.*
+*.log
+
+data/
+pgdata/
+
+**/.git

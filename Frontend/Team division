@@ -1,0 +1,45 @@
+Teammate 1 – Authentication (2 features)
+
+Features 1 and 2
+- Registration page + API.
+- Login page + API.
+- Password hashing.
+- JWT authentication.
+- Role-based access foundation.
+- Authentication guards integration with Angular.
+  
+  Owns the authentication foundation.
+--------------------------------------------------------------
+Teammate 2 – Order Creation and User Orders (3 features)
+
+Features 3, 4 and 5
+- Create Order page.
+- Create Order API.
+- My Orders page.
+- Connect the form to the API.
+- Display orders belonging to the logged-in user.
+  
+  Owns the order creation and listing workflow.
+--------------------------------------------------------------
+Teammate 3 – Order Details and Courier (3 features)
+
+Features 6, 7 and 8
+- Order Details page.
+- Assigned Orders page.
+- Accept or decline orders.
+- Update order status.
+- Record status changes.
+- Courier-related backend logic.
+  
+  Owns the courier workflow.
+--------------------------------------------------------------
+Teammate 4 – Administration (2 features)
+
+Features 9 and 10
+- Manage Orders page.
+- Update and delete orders.
+- Assigned Orders to Courier page.
+- Assign and reassign couriers.
+- Admin-related backend logic.
+  
+  Owns the admin workflow.

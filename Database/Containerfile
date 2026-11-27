@@ -1,0 +1,10 @@
+
+# Use the official PostgreSQL 18 Alpine image
+FROM postgres:18-alpine
+
+# Copy SQL initialization scripts into PostgreSQL's
+# automatic initialization directory
+COPY --chown=postgres:postgres init/ /docker-entrypoint-initdb.d/
+
+# Document PostgreSQL's default port
+EXPOSE 5432
