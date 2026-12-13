@@ -1,0 +1,24 @@
+
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: bonus-frontend-pipeline
+  namespace: shahdd1-dev
+spec:
+  description: >
+    Automates the frontend image build using an
+    OpenShift BuildConfig triggered through Tekton.
+
+  params:
+    - name: buildconfig
+      type: string
+      description: OpenShift BuildConfig to execute.
+      default: bonus-pipeline-frontend-build
+
+  tasks:
+    - name: build-frontend
+      taskRef:
+        name: bonus-frontend-build-task
+      params:
+        - name: buildconfig
+          value: "$(params.buildconfig)"

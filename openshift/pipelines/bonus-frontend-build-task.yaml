@@ -1,0 +1,37 @@
+
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: bonus-frontend-build-task
+  namespace: shahdd1-dev
+spec:
+  description: >
+    Triggers the isolated OpenShift frontend BuildConfig
+    and waits for the Docker build to complete.
+
+  params:
+    - name: buildconfig
+      type: string
+      default: bonus-pipeline-frontend-build
+
+  steps:
+    - name: trigger-openshift-build
+      image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+      script: |
+        #!/usr/bin/env sh
+        set -eu
+
+        echo "Authenticating with OpenShift..."
+
+        oc login \
+          --server=https://kubernetes.default.svc \
+          --token="$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" \
+          --certificate-authority=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+
+        echo "Starting frontend build..."
+
+        oc start-build "$(params.buildconfig)" \
+          --follow \
+          --namespace "$(context.taskRun.namespace)"
+
+        echo "Frontend build completed successfully."

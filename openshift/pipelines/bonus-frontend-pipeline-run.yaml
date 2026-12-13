@@ -1,0 +1,15 @@
+
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: bonus-frontend-pipeline-run
+  namespace: shahdd1-dev
+spec:
+  pipelineRef:
+    name: bonus-frontend-pipeline
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  params:
+    - name: buildconfig
+      value: bonus-pipeline-frontend-build
+
