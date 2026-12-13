@@ -44,44 +44,8 @@ The system consists of three main components:
 - JavaScript and TypeScript
 - PowerShell
 
-## 4. Project Structure
 
-```text
-Package-Tracking-Phase2/
-│
-├── Backend/
-│   ├── backend/
-│   │   └── services/
-│   │       ├── auth-service/
-│   │       ├── order-service/
-│   │       └── delivery-service/
-│   ├── Containerfile
-│   ├── package.json
-│   ├── package-lock.json
-│   └── .env.example
-│
-├── Database/
-│   ├── init/
-│   └── Containerfile
-│
-├── Frontend/
-│   ├── src/
-│   ├── public/
-│   ├── Containerfile
-│   ├── nginx.conf
-│   ├── package.json
-│   └── package-lock.json
-│
-├── Evidence/
-│   ├── Approach-2-With-Compose/
-│   └── Docker-Hub/
-│
-├── compose.yaml
-├── .gitignore
-└── README.md
-```
-
-## 5. Prerequisites
+## 4. Prerequisites
 
 Install the following tools:
 
@@ -100,7 +64,7 @@ py -m pip install podman-compose
 
 For this environment, use `py -m podman_compose` to execute Compose commands.
 
-## 6. Database Configuration
+## 5. Database Configuration
 
 The database uses the official PostgreSQL 18 Alpine image.
 
@@ -122,7 +86,7 @@ The database initialization scripts are located in:
 Database/init/
 ```
 
-## 7. Secrets Management
+## 6. Secrets Management
 
 The Compose configuration uses two external Podman secrets:
 
@@ -142,7 +106,7 @@ Replace the example paths with the actual locations of your secret files.
 
 Never commit actual passwords, JWT secrets, or `.env` files to GitHub.
 
-## 8. Network and Persistent Volume
+## 7. Network and Persistent Volume
 
 The Compose configuration uses an external network and an external named volume.
 
@@ -160,7 +124,7 @@ The named volume stores PostgreSQL data outside the database container.
 
 This allows database records to survive container recreation.
 
-## 9. Deployment Using Podman Compose
+## 8. Deployment Using Podman Compose
 
 Navigate to the project directory:
 
@@ -212,7 +176,7 @@ Stopping the containers does not require deleting the persistent database volume
 
 **Important:** Do not remove the named database volume if you want to preserve the stored records.
 
-## 10. Manual Container Deployment
+## 9. Manual Container Deployment
 
 The project also includes a separate manual deployment approach in which the database, backend, and frontend containers are created and managed individually.
 
@@ -235,7 +199,7 @@ Screenshots and verification results for the manual deployment are included in t
 
 For the repeatable three-service deployment, use the Podman Compose instructions in Section 9.
 
-## 11. Docker Hub Images
+## 10. Docker Hub Images
 
 The project images were published to Docker Hub under the following repositories:
 
@@ -261,7 +225,7 @@ podman pull docker.io/mennatallahahmed/package-tracking-frontend:latest
 
 The images were successfully pulled and verified.
 
-## 12. Testing and Verification
+## 11. Testing and Verification
 
 The following deployment checks were performed:
 
@@ -276,7 +240,7 @@ The following deployment checks were performed:
 
 The screenshots and test results are available in the `Evidence/` directory.
 
-## 13. Bonus 1 – OpenShift Source-to-Image (S2I)
+## 12. Bonus 1 – OpenShift Source-to-Image (S2I)
 
 The first bonus demonstrates building the Angular frontend using OpenShift Source-to-Image (S2I).
 
@@ -295,7 +259,7 @@ oc start-build bonus-frontend-s2i --follow
 
 The S2I build completed successfully, producing the image `bonus-frontend-s2i:latest`.
 
-## 14. Bonus 2 – OpenShift Pipelines (Tekton)
+## 13. Bonus 2 – OpenShift Pipelines (Tekton)
 
 The second bonus demonstrates CI/CD automation using OpenShift Pipelines and Tekton.
 
@@ -326,7 +290,7 @@ The PipelineRun and TaskRun completed successfully, and the frontend image was p
 
 Both bonus implementations use separate Git branches and OpenShift resources, preserving the original production deployment.
 
-## 15. Repository
+## 14. Repository
 
 GitHub repository:
 
