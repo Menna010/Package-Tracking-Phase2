@@ -1,0 +1,39 @@
+
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: bonus-frontend-build-task
+  namespace: shahdd1-dev
+spec:
+  description: >
+    Triggers the isolated OpenShift frontend BuildConfig
+    and waits for the Docker build to complete.
+
+  params:
+    - name: buildconfig
+      type: string
+      default: bonus-pipeline-frontend-build
+
+  steps:
+    - name: trigger-openshift-build
+      image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+      script: |
+        #!/usr/bin/env sh
+        set -eu
+
+        echo "=================================="
+        echo "OpenShift Pipeline Build Task"
+        echo "=================================="
+
+        echo "BuildConfig: $(params.buildconfig)"
+        echo "Namespace: $(context.taskRun.namespace)"
+
+        echo "Starting OpenShift build..."
+
+        oc start-build "$(params.buildconfig)" \
+          --follow \
+          --namespace "$(context.taskRun.namespace)"
+
+        echo "=================================="
+        echo "OpenShift build completed successfully."
+        echo "=================================="
