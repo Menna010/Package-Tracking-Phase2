@@ -1,0 +1,9 @@
+
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: package-backend
+  namespace: shahdd1-dev
+spec:
+  lookupPolicy:
+    local: false

@@ -1,0 +1,26 @@
+
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: package-frontend
+  namespace: shahdd1-dev
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    contextDir: Frontend
+    git:
+      ref: main
+      uri: ssh://git@github.com/Menna010/Package-Tracking-Phase2.git
+    sourceSecret:
+      name: github-ssh
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Containerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: package-frontend:latest
+  successfulBuildsHistoryLimit: 5
+  failedBuildsHistoryLimit: 5

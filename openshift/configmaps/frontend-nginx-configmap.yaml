@@ -1,0 +1,67 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: package-frontend-nginx-config
+  namespace: shahdd1-dev
+data:
+  default.conf: |
+    server {
+        listen 8080;
+
+        server_name _;
+
+        root /usr/share/nginx/html;
+        index index.html;
+
+        # Handle API root paths without redirecting to a trailing slash
+        location = /api/auth {
+            proxy_pass http://package-backend:3001;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        location = /api/orders {
+            proxy_pass http://package-backend:3002;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        location = /api/assignments {
+            proxy_pass http://package-backend:3003;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # Authentication requests
+        location /api/auth/ {
+            proxy_pass http://package-backend:3001;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # Order requests
+        location /api/orders/ {
+            proxy_pass http://package-backend:3002;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # Delivery assignment requests
+        location /api/assignments/ {
+            proxy_pass http://package-backend:3003;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # Angular page routing
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+    }

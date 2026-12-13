@@ -1,0 +1,73 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: package-backend
+  namespace: shahdd1-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: package-backend
+  template:
+    metadata:
+      labels:
+        app: package-backend
+    spec:
+      containers:
+        - name: package-backend
+          image: image-registry.openshift-image-registry.svc:5000/shahdd1-dev/package-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3001
+              name: auth
+              protocol: TCP
+            - containerPort: 3002
+              name: order
+              protocol: TCP
+            - containerPort: 3003
+              name: delivery
+              protocol: TCP
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: db_password
+                  name: package-tracking-secrets
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  key: jwt_secret
+                  name: package-tracking-secrets
+            - name: NODE_ENV
+              value: production
+            - name: DB_HOST
+              value: postgres
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: package_tracking
+            - name: DB_USER
+              value: postgres
+            - name: AUTH_SERVICE_PORT
+              value: "3001"
+            - name: ORDER_SERVICE_PORT
+              value: "3002"
+            - name: DELIVERY_SERVICE_PORT
+              value: "3003"
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          volumeMounts:
+            - mountPath: /run/secrets
+              name: backend-secrets
+              readOnly: true
+      volumes:
+        - name: backend-secrets
+          secret:
+            defaultMode: 292
+            secretName: package-tracking-secrets
