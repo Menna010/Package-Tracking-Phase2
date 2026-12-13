@@ -1,0 +1,30 @@
+
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: bonus-pipeline-frontend
+  namespace: shahdd1-dev
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: bonus-pipeline-frontend-build
+  namespace: shahdd1-dev
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      uri: ssh://git@github.com/Menna010/Package-Tracking-Phase2.git
+      ref: bonus-Pipe
+    contextDir: Frontend
+    sourceSecret:
+      name: github-ssh
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Containerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: bonus-pipeline-frontend:latest
