@@ -276,7 +276,57 @@ The following deployment checks were performed:
 
 The screenshots and test results are available in the `Evidence/` directory.
 
-## 13. Repository
+## 13. Bonus 1 – OpenShift Source-to-Image (S2I)
+
+The first bonus demonstrates building the Angular frontend using OpenShift Source-to-Image (S2I).
+
+- **Git branch:** `bonus-s2i`
+- **BuildConfig:** `bonus-frontend-s2i`
+- **ImageStream:** `bonus-frontend-s2i`
+- **Builder image:** `openshift/nodejs:22-minimal-ubi9`
+
+Custom S2I scripts (`assemble` and `run`) were added to install dependencies, build Angular in production mode, and serve the generated application.
+
+**Build command:**
+
+```bash
+oc start-build bonus-frontend-s2i --follow
+```
+
+The S2I build completed successfully, producing the image `bonus-frontend-s2i:latest`.
+
+## 14. Bonus 2 – OpenShift Pipelines (Tekton)
+
+The second bonus demonstrates CI/CD automation using OpenShift Pipelines and Tekton.
+
+- **Git branch:** `bonus-Pipe`
+- **BuildConfig:** `bonus-pipeline-frontend-build`
+- **ImageStream:** `bonus-pipeline-frontend`
+- **Tekton Task:** `bonus-frontend-build-task`
+- **Tekton Pipeline:** `bonus-frontend-pipeline`
+- **PipelineRun:** `bonus-frontend-pipeline-run`
+
+The Tekton Pipeline automatically triggers the OpenShift frontend build, monitors its progress, and reports the result.
+
+**Execute the Pipeline:**
+
+```bash
+oc create -f openshift/pipelines/bonus-frontend-pipeline-run.yaml
+```
+
+**Verify execution:**
+
+```bash
+oc get pipelineruns.tekton.dev
+oc get taskruns.tekton.dev
+oc get builds
+```
+
+The PipelineRun and TaskRun completed successfully, and the frontend image was pushed to `bonus-pipeline-frontend:latest`.
+
+Both bonus implementations use separate Git branches and OpenShift resources, preserving the original production deployment.
+
+## 15. Repository
 
 GitHub repository:
 
