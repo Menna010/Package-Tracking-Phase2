@@ -1,7 +1,23 @@
 #!/bin/bash
 set -e
 
-cd /opt/app-root/src
+cd /tmp/src
+
+echo "Current build directory:"
+pwd
+
+echo "Checking frontend files..."
+ls -la
+
+if [ ! -f package.json ]; then
+    echo "ERROR: package.json not found."
+    exit 1
+fi
+
+if [ ! -f package-lock.json ]; then
+    echo "ERROR: package-lock.json not found."
+    exit 1
+fi
 
 echo "Installing frontend dependencies..."
 npm ci
